@@ -65,14 +65,7 @@ const AddProperty = ({ propertyToEdit = null, onClose }) => {
     propertyToEdit?.houseRules || "",
 });
 
-const [rooms, setRooms] = useState([
-  {
-    roomType: "SINGLE",
-    price: "",
-    capacity: 1,
-    availableBeds: "",
-  },
-]);
+const [rooms, setRooms] = useState([]);
 
   const [selectedLocation, setSelectedLocation] = useState(null);
 const [locationLoading, setLocationLoading] =
@@ -222,9 +215,9 @@ const addRoom = () => {
   setRooms((previousRooms) => [
     ...previousRooms,
     {
-      roomType: "DOUBLE",
+      roomType: "SINGLE",
       price: "",
-      capacity: 2,
+      capacity: 1,
       availableBeds: "",
     },
   ]);
@@ -872,14 +865,7 @@ if (selectedImages.length > 0) {
   houseRules: "",
 });
 
-    setRooms([
-      {
-        roomType: "SINGLE",
-        price: "",
-        capacity: 1,
-        availableBeds: "",
-      },
-    ]);
+    setRooms([]);
 
     setSelectedCollege(null);
     setSelectedLocation(null);
@@ -920,11 +906,11 @@ if (selectedImages.length > 0) {
           </p>
         </div>
 
-        <form
-          className="add-property-form"
-          onSubmit={handleSubmit}
-        >
-          <div className="form-section">
+       <form
+  className="add-property-form"
+  onSubmit={handleSubmit}
+>
+          <div className="form-section" id="listing-basic">
             <div className="form-section-heading">
               <span>01</span>
 
@@ -1014,7 +1000,7 @@ if (selectedImages.length > 0) {
             </div>
           </div>
 
-          <div className="form-section">
+          <div className="form-section" id="listing-location">
             <div className="form-section-heading">
               <span>02</span>
 
@@ -1317,7 +1303,7 @@ if (selectedImages.length > 0) {
             </div>
           </div>
 
-        <div className="form-section">
+        <div className="form-section" id="listing-photos">
   <div className="form-section-heading">
     <span>03</span>
 
@@ -1434,7 +1420,7 @@ if (selectedImages.length > 0) {
   </div>
 </div>
 
-<div className="form-section">
+<div className="form-section" id="listing-stay">
   <div className="form-section-heading">
     <span>04</span>
     <div>
@@ -1537,7 +1523,7 @@ if (selectedImages.length > 0) {
 
 {/* ==================== AMENITIES ==================== */}
 
-<div className="form-section">
+<div className="form-section" id="listing-amenities">
   <div className="form-section-heading">
     <span>05</span>
 
@@ -1582,24 +1568,24 @@ if (selectedImages.length > 0) {
             );
 
             return (
-              <button
-                key={amenity.id}
-                type="button"
-                className={`amenity-option ${
-                  isSelected ? "selected" : ""
-                }`}
-                onClick={() =>
-                  handleAmenityToggle(amenity.id)
-                }
-              >
-                <span className="amenity-check">
-                  {isSelected ? "✓" : ""}
-                </span>
+              <label
+  key={amenity.id}
+  className="amenity-option"
+>
+  <input
+    type="checkbox"
+    checked={isSelected}
+    onChange={() => amenityToggle(amenity.id)}
+  />
 
-                <span className="amenity-name">
-                  {amenity.name}
-                </span>
-              </button>
+  <span className="amenity-check">
+    {isSelected ? "✓" : ""}
+  </span>
+
+  <span className="amenity-name">
+    {amenity.name}
+  </span>
+</label>
             );
           })}
         </div>
@@ -1608,7 +1594,7 @@ if (selectedImages.length > 0) {
   </div>
 </div>
 
-<div className="form-section">
+<div className="form-section" id="listing-pricing">
   <div className="form-section-heading">
     <span>06</span>
 
@@ -1695,33 +1681,7 @@ if (selectedImages.length > 0) {
         key={index}
       >
 
-        <div className="room-option-card-header">
-          <div>
-            <span>
-              ROOM {index + 1}
-            </span>
-
-            <strong>
-              {room.roomType === "SINGLE"
-                ? "Single Room"
-                : room.roomType === "DOUBLE"
-                ? "Double Sharing"
-                : room.roomType === "TRIPLE"
-                ? "Triple Sharing"
-                : "Four Sharing"}
-            </strong>
-          </div>
-
-          {rooms.length > 1 && (
-            <button
-              type="button"
-              className="remove-room-button"
-              onClick={() => removeRoom(index)}
-            >
-              Remove
-            </button>
-          )}
-        </div>
+       
 
         <div className="room-option-grid">
 
@@ -1778,6 +1738,40 @@ if (selectedImages.length > 0) {
               required
             />
           </div>
+          <div className="form-field">
+  <label>Available Beds</label>
+
+  <div className="available-beds-input">
+    <input
+      type="number"
+      min="0"
+      step="1"
+      value={room.availableBeds}
+      onChange={(event) =>
+        handleRoomChange(
+          index,
+          "availableBeds",
+          event.target.value
+        )
+      }
+      placeholder="e.g. 4"
+      required
+    />
+
+    <span
+  className={
+    Number(room.availableBeds) === 0 && room.availableBeds !== ""
+      ? "beds-full-label"
+      : "beds-available-label"
+  }
+>
+  {room.availableBeds !== "" &&
+  Number(room.availableBeds) === 0
+    ? "Currently Full"
+    : "Available Beds"}
+</span>
+  </div>
+</div>
 
         
 

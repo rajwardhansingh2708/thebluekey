@@ -1644,20 +1644,49 @@
 .amenity-option {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid #D9E4FA;
-  background: #F8FAFF;
-  color: #0B1F4B;
-  font-weight: 600;
+  gap: 11px;
+  padding: 12px 14px;
+  background: transparent;
+  border: 1px solid #E1E7F2;
+  border-radius: 10px;
   cursor: pointer;
+  transition: border-color 0.2s ease;
 }
 
-.amenity-option.selected {
+.amenity-option:hover {
   border-color: #2457C5;
-  background: #EAF1FF;
-  color: #2457C5;
+}
+
+.amenity-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.amenity-check {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #AAB7CC;
+  border-radius: 5px;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.amenity-option input:checked + .amenity-check {
+  background: #2457C5;
+  border-color: #2457C5;
+}
+
+.amenity-name {
+  color: #0B1F4B;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .property-image-dropzone {
@@ -1767,4 +1796,235 @@
   object-fit: cover;
   display: block;
   flex-shrink: 0;
+}
+
+/* =====================================
+   THEBLUEKEY - PROPERTY LISTING LAYOUT
+===================================== */
+
+.add-property-page {
+  padding-bottom: 48px;
+  background: #F6F9FF;
+}
+
+.add-property-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.add-property-header {
+  padding: 42px 40px;
+  margin-bottom: 28px;
+  border: 1px solid #D9E4FA;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(255,255,255,0.24), transparent 32%),
+    linear-gradient(125deg, #1946A5, #2457C5 58%, #4779D9);
+  box-shadow: 0 16px 36px rgba(36, 87, 197, 0.13);
+  text-align: left;
+  align-items: flex-start;
+}
+
+.add-property-eyebrow {
+  margin: 0 0 12px;
+  color: #DCE8FF;
+  text-align: left;
+}
+
+.add-property-header h1 {
+  color: #FFFFFF;
+  text-align: left;
+}
+
+.add-property-header p {
+  max-width: 620px;
+  margin-left: 0;
+  color: #EAF1FF;
+  text-align: left;
+}
+
+.add-property-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+
+
+.add-property-form > .form-section {
+  scroll-margin-top: 24px;
+  padding: 27px;
+  border: 1px solid #D9E4FA;
+  border-radius: 19px;
+  background: #FFFFFF;
+  box-shadow: 0 7px 24px rgba(11, 31, 75, 0.035);
+}
+
+.add-property-form .form-section-heading > span {
+  border: 1px solid #C9D9FB;
+  background: #EAF1FF;
+  color: #2457C5;
+}
+
+.add-property-form .form-section-heading h2 {
+  color: #0B1F4B;
+}
+
+.add-property-form .form-section-heading p {
+  color: #71809E;
+}
+
+.add-property-form .form-field label,
+.add-property-form .form-group label {
+  color: #0B1F4B;
+}
+
+.add-property-form .form-submit-area {
+  border: 1px solid #D9E4FA;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #EAF1FF, #FFFFFF);
+}
+
+.add-property-form .form-submit-area strong {
+  color: #0B1F4B;
+}
+
+.add-property-form .form-submit-area p {
+  color: #5B6B8C;
+}
+
+.add-property-form .add-property-submit {
+  border: 0;
+  border-radius: 12px;
+  background: #2457C5;
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(36, 87, 197, 0.18);
+}
+
+.add-property-form .add-property-submit:hover:not(:disabled) {
+  background: #1946A5;
+}
+
+@media (max-width: 900px) {
+  .add-property-form {
+    grid-template-columns: 205px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+
+
+  .add-property-form > .form-section {
+    padding: 21px;
+  }
+}
+
+@media (max-width: 700px) {
+  .add-property-container {
+    width: 100%;
+  }
+
+  .add-property-header {
+    padding: 30px 22px;
+  }
+
+  .add-property-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .listing-step-sidebar {
+    position: static;
+    width: 100%;
+    padding: 16px;
+  }
+
+  .listing-step-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .listing-step-link {
+    font-size: 11px;
+  }
+
+  .listing-sidebar-tip {
+    display: none;
+  }
+
+  .add-property-form > .form-section,
+  .add-property-form > .form-submit-area {
+    width: 100%;
+  }
+
+  .add-property-form > .form-section {
+    padding: 19px;
+  }
+}
+.room-option-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.room-option-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.room-option-number {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #EAF1FF;
+  color: #2457C5;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.room-option-title strong {
+  color: #0B1F4B;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.add-property-header .add-property-eyebrow {
+  color: #2457C5;
+  background: #FFFFFF;
+  border: 1px solid rgba(36, 87, 197, 0.18);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  opacity: 1;
+}
+
+.beds-full-label {
+  color: #DC2626;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.beds-available-label {
+  color: #2457C5;
+  background: #EAF1FF;
+  border: 1px solid #D9E4FA;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
 }

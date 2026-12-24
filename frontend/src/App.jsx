@@ -457,6 +457,12 @@ const normalizePropertyFromApi = (apiProperty) => {
     CO_LIVING: "Co-living",
   };
 
+  const verificationStatus =
+    apiProperty.verification_status || "PENDING";
+
+  const isVerified =
+    verificationStatus === "VERIFIED";
+
  
 
   const normalizedRooms = Array.isArray(apiProperty.rooms)
@@ -1266,11 +1272,7 @@ const handleViewMap = (property) => {
         Hostel: "HOSTEL",
         "Co-living": "CO_LIVING",
       };
-      const verificationStatus =
-  apiProperty.verification_status || "PENDING";
-
-const isVerified =
-  verificationStatus === "VERIFIED";
+      
 
       params.append("type", typeMap[filter]);
     }
