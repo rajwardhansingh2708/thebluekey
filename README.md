@@ -1,50 +1,76 @@
-
 # TheBlueKey 🏡
 
-**TheBlueKey** is a student accommodation discovery platform designed to help students find and compare PGs, hostels, and student-friendly stays near their colleges.
+**TheBlueKey** is a student accommodation discovery platform designed to help students find, explore, and compare PGs, hostels, and student-friendly rental accommodations near their colleges.
 
-The goal is to make finding suitable student accommodation easier, more convenient, and more transparent.
+Our mission is to make finding suitable student accommodation easier, more convenient, and more transparent.
+
+🌐 **Live Website:** https://thebluekey.vercel.app/
+
+---
 
 ## ✨ Features
 
 - 🏠 Browse PGs and hostels
-- 🎓 Explore accommodation near colleges
+- 🎓 Discover accommodation near colleges
 - 🔍 Search and filter accommodation options
-- 🛏️ View room types and pricing
-- 📍 Explore property locations and details
-- 🧾 View amenities and accommodation information
+- 🛏️ Explore room types and pricing
+- 📍 View property locations and details
+- 🧾 Explore amenities and property information
 - 🖼️ Upload and display property images
 - 🏢 Add and edit property listings
+- ❤️ Save favourite properties
+- 🔐 User authentication and account management
 - 🗄️ PostgreSQL database integration
 - 🔗 REST API powered by Node.js and Express.js
 
-> TheBlueKey is actively under development. Features and workflows may change as the project evolves.
+> TheBlueKey is actively under development. Features and workflows may evolve as the platform grows.
 
 ## 🛠️ Tech Stack
 
 ### Frontend
-- React
+- React 19
 - JavaScript
 - HTML5
 - CSS3
 - Vite
+- Lucide React
+- Leaflet & React Leaflet
 
 ### Backend
 - Node.js
 - Express.js
 - REST APIs
+- JWT Authentication
+- bcryptjs
 
-### Database
+### Database & Storage
 - PostgreSQL
+- Neon – Hosted PostgreSQL database
+- Cloudinary – Property image storage
 
-### Tools and Services
-- Git and GitHub
-- Cloudinary for property image storage
+### Deployment & Development Tools
+- Git & GitHub
+- GitHub Desktop
+- Vercel – Frontend deployment
+- Render – Backend deployment
+- npm
+
+## 🏗️ Architecture
+
+TheBlueKey uses a separate frontend and backend architecture.
+
+| Component | Technology | Hosting |
+|---|---|---|
+| Frontend | React + Vite | Vercel |
+| Backend | Node.js + Express | Render |
+| Database | PostgreSQL | Neon |
+| Image Storage | Cloudinary | Cloudinary |
 
 ## 📁 Project Structure
 
 ```text
 TheBlueKey/
+│
 ├── backend/
 │   ├── config/
 │   │   └── db.js
@@ -71,7 +97,7 @@ TheBlueKey/
 
 ## 🚀 Getting Started
 
-Follow these steps to run TheBlueKey locally.
+Follow these instructions to run TheBlueKey locally.
 
 ### Prerequisites
 
@@ -79,52 +105,64 @@ Make sure you have installed:
 
 - [Node.js](https://nodejs.org/)
 - npm
-- [PostgreSQL](https://www.postgresql.org/)
+- [PostgreSQL](https://www.postgresql.org/) (for a local database)
 - [Git](https://git-scm.com/)
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/rajwardhansingh2708/FindYourStay.git TheBlueKey
-cd TheBlueKey
+git clone https://github.com/rajwardhansingh2708/thebluekey.git
+cd thebluekey
 ```
 
-### 2. Set Up the Database
+### 2. Set Up the Backend
 
-1. Start PostgreSQL.
-2. Create a database named `findyourhostel`.
-3. Configure the database connection using environment variables.
-4. Set up the required database tables before running the backend.
-
-### 3. Set Up the Backend
-
-Open a terminal in the project root and run:
+Open a terminal in the project root:
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the `backend` directory and configure the environment variables required by the application.
+Create a `.env` file inside the `backend` directory.
 
-The configuration may include:
+Configure the required environment variables:
 
-- `PORT`
-- `DB_USER`
-- `DB_HOST`
-- `DB_NAME`
-- `DB_PASSWORD`
-- `DB_PORT`
-- `JWT_SECRET`
-- Cloudinary credentials
+```env
+PORT=5000
 
-Use your own local values. Never commit your `.env` file or expose API secrets.
+DB_USER=your_database_user
+DB_HOST=localhost
+DB_NAME=findyourhostel
+DB_PASSWORD=your_database_password
+DB_PORT=5432
 
-Start the backend using the appropriate script defined in `backend/package.json`.
+JWT_SECRET=your_jwt_secret
 
-### 4. Set Up the Frontend
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+```
 
-Open another terminal in the project root and run:
+For production, the backend uses `DATABASE_URL` to connect to the hosted PostgreSQL database.
+
+Make sure the database and required tables are configured before starting the backend.
+
+Start the backend:
+
+```bash
+node server.js
+```
+
+The local backend runs on:
+
+```text
+http://localhost:5000
+```
+
+### 3. Set Up the Frontend
+
+Open another terminal in the project root:
 
 ```bash
 cd frontend
@@ -132,31 +170,47 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed by Vite in your terminal.
+Open the local URL displayed by Vite in your browser.
 
-## 🔐 Security
+### 4. Environment Variables & Security
 
-- Keep environment variables and API credentials private.
-- Never upload `.env` files to GitHub.
-- Validate incoming API requests.
-- Protect routes that require authentication and authorization.
+- Never commit `.env` files.
+- Keep database credentials and JWT secrets private.
+- Do not expose Cloudinary API secrets.
+- Use your own environment variable values.
+- Never upload database backup files containing private data to a public repository.
+
+## 🌐 Live Deployment
+
+TheBlueKey is deployed using the following services:
+
+- **Website:** https://thebluekey.vercel.app/
+- **Backend API:** https://thebluekey-api.onrender.com
+- **Database:** Neon PostgreSQL
 
 ## 🗺️ Future Improvements
 
 - Advanced accommodation search and filtering
 - College-based distance filtering
-- Saved properties and favorites
 - Improved property comparison
 - Property verification workflows
 - Student reviews and ratings
+- Enhanced user profiles
+- Improved UI and accessibility
 - Automated API testing
-- Further UI and accessibility improvements
+- Better performance and scalability
 
 ## 🤝 Contributing
 
 Suggestions, bug reports, and improvements are welcome.
 
-For significant changes, consider opening an issue before submitting a pull request.
+For significant changes:
+
+1. Fork the repository.
+2. Create a new feature branch.
+3. Make your changes.
+4. Test your changes.
+5. Submit a pull request.
 
 ## 👨‍💻 Author
 
@@ -166,4 +220,6 @@ For significant changes, consider opening an issue before submitting a pull requ
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+⭐ If you find TheBlueKey interesting, consider giving the repository a star!
+
+**Find your stay. Find your place. Find your BlueKey.** 🔑
