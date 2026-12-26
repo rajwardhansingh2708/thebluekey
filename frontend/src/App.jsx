@@ -704,7 +704,7 @@ const [propertiesRefreshKey, setPropertiesRefreshKey] = useState(0);
         setPropertiesError("");
 
         const response = await fetch(
-          "http://localhost:5000/api/properties"
+          "https://thebluekey-api.onrender.com/api/properties"
         );
 
         if (!response.ok) {
@@ -764,7 +764,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/colleges?search=${encodeURIComponent(
+        `https://thebluekey-api.onrender.com/api/colleges?search=${encodeURIComponent(
           query
         )}`
       );
@@ -799,7 +799,7 @@ const fetchPropertiesByCollege = async (collegeId) => {
     setPropertiesError("");
 
     const response = await fetch(
-      `http://localhost:5000/api/properties?collegeId=${collegeId}`
+      `https://thebluekey-api.onrender.com/api/properties?collegeId=${collegeId}`
     );
 
     if (!response.ok) {
@@ -1012,7 +1012,7 @@ const sortedProperties = [...filteredProperties].sort(
     setPropertiesError("");
 
     const response = await fetch(
-      `http://localhost:5000/api/properties?search=${encodeURIComponent(
+      `https://thebluekey-api.onrender.com/api/properties?search=${encodeURIComponent(
         query
       )}`
     );
@@ -1107,7 +1107,7 @@ const handleAuthSubmit = async (event) => {
         };
 
     const response = await fetch(
-      `http://localhost:5000/api/auth/${
+      `https://thebluekey-api.onrender.com/api/auth/${
         isSignup ? "signup" : "login"
       }`,
       {
@@ -1190,7 +1190,7 @@ const fetchMyProperties = async () => {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/my-properties",
+      "https://thebluekey-api.onrender.com/api/my-properties",
       {
         method: "GET",
         headers: {
@@ -1298,7 +1298,7 @@ const handleViewMap = (property) => {
     const queryString = params.toString();
 
     const response = await fetch(
-      `http://localhost:5000/api/properties${
+      `https://thebluekey-api.onrender.com/api/properties${
         queryString ? `?${queryString}` : ""
       }`
     );
@@ -1385,7 +1385,7 @@ const handleDistanceFilter = async (filter) => {
     const queryString = params.toString();
 
     const response = await fetch(
-      `http://localhost:5000/api/properties${
+      `https://thebluekey-api.onrender.com/api/properties${
         queryString ? `?${queryString}` : ""
       }`
     );
