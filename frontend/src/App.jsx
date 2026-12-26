@@ -2419,6 +2419,45 @@ const toggleCompareProperty = (property) => {
   </div>
 )}
 
+{/* FLOATING COMPARISON BAR */}
+{compareProperties.length > 0 && (
+  <div className="compare-floating-bar">
+    <div className="compare-floating-content">
+      <div className="compare-floating-info">
+        <div>
+          <strong>
+            {compareProperties.length} {compareProperties.length === 1 ? "stay" : "stays"} selected
+          </strong>
+
+          <span>
+            {compareProperties.map((property) => property.name).join(" • ")}
+          </span>
+        </div>
+      </div>
+
+      <div className="compare-floating-actions">
+        <button
+          type="button"
+          className="compare-floating-clear"
+          onClick={() => setCompareProperties([])}
+        >
+          Clear
+        </button>
+
+        <button
+          type="button"
+          className="compare-floating-button"
+          onClick={() => setShowComparePanel(true)}
+          disabled={compareProperties.length < 2}
+        >
+          Compare now
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+
+
 {showComparePanel && (
   <div
     className="compare-modal-backdrop"
